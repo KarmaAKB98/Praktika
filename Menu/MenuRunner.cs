@@ -3,7 +3,6 @@ using CSharpPracticum.Tasks.Level1;
 
 namespace CSharpPracticum.Menu;
 
-/// <summary>Управляет главным меню и меню уровней практикума.</summary>
 public sealed class MenuRunner
 {
     private readonly IReadOnlyList<ITask> _level1 =
@@ -11,9 +10,8 @@ public sealed class MenuRunner
      new Task04_EvenNumber(), new Task05_MultiplicationTable(), new Task06_DigitSum(),
      new Task07_ReverseString(), new Task08_FizzBuzz(), new Task09_ArrayStatistics(),
      new Task10_Sorting(), new Task11_MatrixDiagonal(), new Task12_Palindrome(),
-     new Task13_WordCounter(), new Task14_AgeCalculator(), new Task15_GitBasics()];
+     new Task13_WordCounter(), new Task14_AgeCalculator()];
 
-    /// <summary>Запускает главное меню до выбора выхода.</summary>
     public void Run()
     {
         while (true)

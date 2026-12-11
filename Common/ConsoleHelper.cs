@@ -2,10 +2,8 @@ using System.Globalization;
 
 namespace CSharpPracticum.Common;
 
-/// <summary>Содержит методы безопасного чтения пользовательского ввода.</summary>
 public static class ConsoleHelper
 {
-    /// <summary>Читает целое число, повторяя запрос при некорректном вводе.</summary>
     public static int ReadInt(string prompt, int? min = null, int? max = null)
     {
         while (true)
@@ -18,7 +16,6 @@ public static class ConsoleHelper
         }
     }
 
-    /// <summary>Читает число двойной точности с точкой или запятой.</summary>
     public static double ReadDouble(string prompt)
     {
         while (true)
