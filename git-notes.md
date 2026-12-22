@@ -74,3 +74,21 @@ ed78830 docs: task 15 - add git basics exercise
 ### Что я понял
 
 Интерактивный rebase позволяет объединить несколько локальных коммитов в один. После rebase итог проверил через `git log --oneline`.
+
+## Задание 46 — git stash
+
+До сохранения: список пуст (команда git stash list не вывела записей).
+
+После git stash push:
+
+``text
+stash@{0}: On feature/stash-demo: task 46 temporary changes
+``
+
+После git stash pop список снова пуст:
+
+``text
+
+``
+
+Команды: git stash push -m "task 46 temporary changes", git stash list, переключение на main и обратно в eature/stash-demo, затем git stash pop. Незакоммиченная строка восстановлена.
