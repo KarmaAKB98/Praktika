@@ -162,3 +162,12 @@ GO
 SELECT dbo.fn_GetAnnualSalary(50000) AS AnnualSalary;
 SELECT * FROM dbo.fn_GetEmployeesBySalaryRange(50000,65000) ORDER BY Salary;
 GO
+-- Task 23: window ranks, with tie demonstration.
+SELECT EmployeeName, DepartmentId, Salary,
+       ROW_NUMBER() OVER (ORDER BY Salary DESC, EmployeeId) AS RowNumber,
+       RANK() OVER (PARTITION BY DepartmentId ORDER BY Salary DESC) AS DepartmentRank,
+       DENSE_RANK() OVER (PARTITION BY DepartmentId ORDER BY Salary DESC) AS DenseDepartmentRank
+FROM dbo.Employees;
+WITH SalarySample AS (SELECT * FROM (VALUES (N'A',50000),(N'B',50000),(N'C',40000)) AS v(EmployeeName,Salary))
+SELECT EmployeeName, Salary, RANK() OVER(ORDER BY Salary DESC) AS RankValue, DENSE_RANK() OVER(ORDER BY Salary DESC) AS DenseRankValue FROM SalarySample;
+GO
