@@ -21,7 +21,8 @@ public sealed class Task35_GitWorkflow : ITask
         Console.WriteLine("git switch -c feature/task-35");
         Console.WriteLine("# Сделайте 2–3 изменения и коммита, например feat: task 35 - add formatting config");
         Console.WriteLine("git push -u origin feature/task-35");
-        Console.WriteLine("# На GitHub создайте PR в main: опишите изменения и проверки; после ревью нажмите Merge pull request.");
+        Console.WriteLine("gh pr create --base main --head feature/task-35 --title \"feat: complete task 35\" --body \"Add project formatting and Git workflow notes. Build checked.\"");
+        Console.WriteLine("gh pr merge feature/task-35 --merge");
         Console.WriteLine("\nПроверка интерактивного rebase:");
         Console.WriteLine("git switch main");
         Console.WriteLine("git switch -c feature/rebase-demo");
