@@ -134,3 +134,11 @@ GO
 SELECT * FROM dbo.vw_EmployeeDetails ORDER BY DepartmentName, EmployeeName, ProjectName;
 DROP VIEW dbo.vw_EmployeeDetails;
 GO
+-- Task 20: индексы и статистика IO. План и logical reads зависят от SQL Server и объёма данных.
+SET STATISTICS IO ON;
+SELECT EmployeeId, EmployeeName, Salary, DepartmentId FROM dbo.Employees WHERE DepartmentId = 1 AND Salary > 50000;
+CREATE INDEX IX_Employees_DepartmentId ON dbo.Employees(DepartmentId);
+CREATE INDEX IX_Employees_Salary ON dbo.Employees(Salary);
+SELECT EmployeeId, EmployeeName, Salary, DepartmentId FROM dbo.Employees WHERE DepartmentId = 1 AND Salary > 50000;
+SET STATISTICS IO OFF;
+GO
