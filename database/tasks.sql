@@ -17,3 +17,8 @@ SELECT EmployeeName FROM dbo.Employees WHERE EmployeeName LIKE N'А%';
 SELECT EmployeeName FROM dbo.Employees WHERE DepartmentId = 2;
 SELECT EmployeeName, Salary FROM dbo.Employees WHERE Salary BETWEEN 40000 AND 60000;
 GO
+-- Task 04: TOP и сортировки.
+SELECT TOP (3) EmployeeName, Salary FROM dbo.Employees ORDER BY Salary DESC, EmployeeId;
+SELECT TOP (5) EmployeeName, HireDate FROM dbo.Employees ORDER BY HireDate, EmployeeId;
+SELECT EmployeeName, DepartmentId, Salary FROM dbo.Employees ORDER BY DepartmentId, Salary DESC;
+GO
