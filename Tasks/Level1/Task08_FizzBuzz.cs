@@ -5,13 +5,13 @@ namespace CSharpPracticum.Tasks.Level1;
 /// <summary>Выводит последовательность FizzBuzz от 1 до 100.</summary>
 public sealed class Task08_FizzBuzz : ITask
 {
-    /// <inheritdoc />
+    /// <summary>Возвращает название задания.</summary>
     public string Title => "FizzBuzz 1–100";
-    /// <inheritdoc />
+    /// <summary>Возвращает описание задания.</summary>
     public string Description => "Заменять числа, кратные 3 и 5, словами Fizz и Buzz.";
-    /// <inheritdoc />
+    /// <summary>Возвращает требования задания.</summary>
     public string[] Requirements => ["Для кратных 15 выводить FizzBuzz.", "Сначала проверять кратность 15, затем 3 и 5."];
-    /// <inheritdoc />
+    /// <summary>Запускает решение задания.</summary>
     public void Run()
     {
         for (int number = 1; number <= 100; number++)

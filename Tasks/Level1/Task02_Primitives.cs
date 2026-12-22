@@ -5,13 +5,13 @@ namespace CSharpPracticum.Tasks.Level1;
 /// <summary>Показывает значения и типы базовых переменных.</summary>
 public sealed class Task02_Primitives : ITask
 {
-    /// <inheritdoc />
+    /// <summary>Возвращает название задания.</summary>
     public string Title => "Переменные примитивных типов";
-    /// <inheritdoc />
+    /// <summary>Возвращает описание задания.</summary>
     public string Description => "Объявить переменные разных типов и вывести их значения вместе с именами типов.";
-    /// <inheritdoc />
+    /// <summary>Возвращает требования задания.</summary>
     public string[] Requirements => ["Использовать int, long, double, float, decimal, bool, char и string.", "Показать GetType().Name.", "Для float и decimal указать суффиксы f и m."];
-    /// <inheritdoc />
+    /// <summary>Запускает решение задания.</summary>
     public void Run()
     {
         int integer = 42; long large = 9_000_000_000L; double precise = 3.14159;

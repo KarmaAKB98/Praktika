@@ -5,13 +5,13 @@ namespace CSharpPracticum.Tasks.Level1;
 /// <summary>Выполняет простые арифметические операции.</summary>
 public sealed class Task03_Calculator : ITask
 {
-    /// <inheritdoc />
+    /// <summary>Возвращает название задания.</summary>
     public string Title => "Калькулятор с обработкой деления на ноль";
-    /// <inheritdoc />
+    /// <summary>Возвращает описание задания.</summary>
     public string Description => "Принимает два числа и оператор (+, -, *, /), затем выводит результат.";
-    /// <inheritdoc />
+    /// <summary>Возвращает требования задания.</summary>
     public string[] Requirements => ["Обрабатывать оператор через switch.", "Не падать при делении на ноль.", "Сообщать о неизвестной операции.", "Проверять ввод чисел."];
-    /// <inheritdoc />
+    /// <summary>Запускает решение задания.</summary>
     public void Run()
     {
         double left = ConsoleHelper.ReadDouble("Первое число: ");

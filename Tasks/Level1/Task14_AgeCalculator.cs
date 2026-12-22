@@ -6,13 +6,13 @@ namespace CSharpPracticum.Tasks.Level1;
 /// <summary>Вычисляет возраст по дате рождения.</summary>
 public sealed class Task14_AgeCalculator : ITask
 {
-    /// <inheritdoc />
+    /// <summary>Возвращает название задания.</summary>
     public string Title => "Возраст по дате рождения";
-    /// <inheritdoc />
+    /// <summary>Возвращает описание задания.</summary>
     public string Description => "Рассчитать полные годы, месяцы и дни между датой рождения и сегодняшним днём.";
-    /// <inheritdoc />
+    /// <summary>Возвращает требования задания.</summary>
     public string[] Requirements => ["Проверить дату через DateTime.TryParse.", "Учесть, наступил ли день рождения в этом году.", "Сообщить об ошибке при некорректной или будущей дате."];
-    /// <inheritdoc />
+    /// <summary>Запускает решение задания.</summary>
     public void Run()
     {
         Console.Write("Введите дату рождения (например, 31.12.2000): ");

@@ -5,13 +5,13 @@ namespace CSharpPracticum.Tasks.Level1;
 /// <summary>Переворачивает строку без LINQ и Array.Reverse.</summary>
 public sealed class Task07_ReverseString : ITask
 {
-    /// <inheritdoc />
+    /// <summary>Возвращает название задания.</summary>
     public string Title => "Реверс строки без LINQ";
-    /// <inheritdoc />
+    /// <summary>Возвращает описание задания.</summary>
     public string Description => "Перевернуть введённую строку циклом от последнего символа к первому.";
-    /// <inheritdoc />
+    /// <summary>Возвращает требования задания.</summary>
     public string[] Requirements => ["Не использовать Array.Reverse и LINQ.", "Корректно обработать пустую строку и строку из одного символа."];
-    /// <inheritdoc />
+    /// <summary>Запускает решение задания.</summary>
     public void Run()
     {
         Console.Write("Введите строку: "); string value = Console.ReadLine() ?? string.Empty;

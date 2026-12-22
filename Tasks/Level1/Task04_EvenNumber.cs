@@ -5,13 +5,13 @@ namespace CSharpPracticum.Tasks.Level1;
 /// <summary>Проверяет чётность двумя способами.</summary>
 public sealed class Task04_EvenNumber : ITask
 {
-    /// <inheritdoc />
+    /// <summary>Возвращает название задания.</summary>
     public string Title => "Чётность числа (два способа)";
-    /// <inheritdoc />
+    /// <summary>Возвращает описание задания.</summary>
     public string Description => "Определить чётность введённого целого числа двумя отдельными методами.";
-    /// <inheritdoc />
+    /// <summary>Возвращает требования задания.</summary>
     public string[] Requirements => ["Первый метод использует остаток от деления на 2.", "Второй метод использует тернарный оператор.", "Показать результаты обоих методов."];
-    /// <inheritdoc />
+    /// <summary>Запускает решение задания.</summary>
     public void Run()
     {
         int number = ConsoleHelper.ReadInt("Введите целое число: ");

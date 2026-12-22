@@ -5,13 +5,13 @@ namespace CSharpPracticum.Tasks.Level1;
 /// <summary>Создаёт квадратную матрицу и суммирует её главную диагональ.</summary>
 public sealed class Task11_MatrixDiagonal : ITask
 {
-    /// <inheritdoc />
+    /// <summary>Возвращает название задания.</summary>
     public string Title => "Диагональ матрицы N×N";
-    /// <inheritdoc />
+    /// <summary>Возвращает описание задания.</summary>
     public string Description => "Заполнить случайными числами квадратную матрицу, вывести её и сумму главной диагонали.";
-    /// <inheritdoc />
+    /// <summary>Возвращает требования задания.</summary>
     public string[] Requirements => ["Размер N не меньше 2.", "Сумму вычислить без LINQ в одном цикле for."];
-    /// <inheritdoc />
+    /// <summary>Запускает решение задания.</summary>
     public void Run()
     {
         int size = ConsoleHelper.ReadInt("Введите размер матрицы N (2–30): ", 2, 30);

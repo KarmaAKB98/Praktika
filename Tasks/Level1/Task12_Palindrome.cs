@@ -6,13 +6,13 @@ namespace CSharpPracticum.Tasks.Level1;
 /// <summary>Проверяет строку на палиндром без учёта регистра и пунктуации.</summary>
 public sealed class Task12_Palindrome : ITask
 {
-    /// <inheritdoc />
+    /// <summary>Возвращает название задания.</summary>
     public string Title => "Палиндром";
-    /// <inheritdoc />
+    /// <summary>Возвращает описание задания.</summary>
     public string Description => "Проверить, читается ли строка одинаково слева направо и справа налево.";
-    /// <inheritdoc />
+    /// <summary>Возвращает требования задания.</summary>
     public string[] Requirements => ["Игнорировать регистр, пробелы и знаки пунктуации.", "Не использовать LINQ Reverse.", "Пустая строка считается палиндромом."];
-    /// <inheritdoc />
+    /// <summary>Запускает решение задания.</summary>
     public void Run()
     {
         Console.Write("Введите строку: "); string input = Console.ReadLine() ?? string.Empty;

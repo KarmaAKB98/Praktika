@@ -6,13 +6,13 @@ namespace CSharpPracticum.Tasks.Level1;
 /// <summary>Сравнивает пузырьковую сортировку и сортировку вставками.</summary>
 public sealed class Task10_Sorting : ITask
 {
-    /// <inheritdoc />
+    /// <summary>Возвращает название задания.</summary>
     public string Title => "Сортировка пузырьком + вставками";
-    /// <inheritdoc />
+    /// <summary>Возвращает описание задания.</summary>
     public string Description => "Отсортировать одинаковые наборы из 10 000 чисел двумя алгоритмами и замерить время.";
-    /// <inheritdoc />
+    /// <summary>Возвращает требования задания.</summary>
     public string[] Requirements => ["Реализовать отдельные BubbleSort и InsertionSort.", "Не использовать LINQ и Array.Sort.", "Измерить время через Stopwatch."];
-    /// <inheritdoc />
+    /// <summary>Запускает решение задания.</summary>
     public void Run()
     {
         Random random = new(); int[] source = new int[10_000];

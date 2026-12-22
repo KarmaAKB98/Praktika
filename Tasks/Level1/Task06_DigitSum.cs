@@ -6,13 +6,13 @@ namespace CSharpPracticum.Tasks.Level1;
 /// <summary>Считает сумму цифр строковым и арифметическим способами.</summary>
 public sealed class Task06_DigitSum : ITask
 {
-    /// <inheritdoc />
+    /// <summary>Возвращает название задания.</summary>
     public string Title => "Сумма цифр числа";
-    /// <inheritdoc />
+    /// <summary>Возвращает описание задания.</summary>
     public string Description => "Вычислить сумму цифр введённого целого числа двумя способами.";
-    /// <inheritdoc />
+    /// <summary>Возвращает требования задания.</summary>
     public string[] Requirements => ["Первый способ проходит по строковому представлению.", "Второй использует деление и остаток в цикле while.", "Отрицательное число обрабатывается по модулю."];
-    /// <inheritdoc />
+    /// <summary>Запускает решение задания.</summary>
     public void Run()
     {
         int number = ConsoleHelper.ReadInt("Введите целое число: ");

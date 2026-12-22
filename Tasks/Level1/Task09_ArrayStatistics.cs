@@ -5,13 +5,13 @@ namespace CSharpPracticum.Tasks.Level1;
 /// <summary>Вычисляет базовую статистику массива без LINQ.</summary>
 public sealed class Task09_ArrayStatistics : ITask
 {
-    /// <inheritdoc />
+    /// <summary>Возвращает название задания.</summary>
     public string Title => "Массивы: min/max/sum/avg";
-    /// <inheritdoc />
+    /// <summary>Возвращает описание задания.</summary>
     public string Description => "Создать массив случайных чисел и найти минимум, максимум, сумму и среднее.";
-    /// <inheritdoc />
+    /// <summary>Возвращает требования задания.</summary>
     public string[] Requirements => ["Не использовать LINQ.", "Оформить вычисления четырьмя отдельными методами.", "Для пустого массива вернуть 0."];
-    /// <inheritdoc />
+    /// <summary>Запускает решение задания.</summary>
     public void Run()
     {
         int[] numbers = new int[20]; Random random = new();
