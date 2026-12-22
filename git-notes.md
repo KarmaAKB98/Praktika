@@ -92,3 +92,24 @@ stash@{0}: On feature/stash-demo: task 46 temporary changes
 ``
 
 Команды: git stash push -m "task 46 temporary changes", git stash list, переключение на main и обратно в eature/stash-demo, затем git stash pop. Незакоммиченная строка восстановлена.
+## Задание 47 — интерактивный squash
+
+### До rebase (git log --oneline -4)
+
+``text
+4edef7e docs: task 47 - finish squash demo
+11c7d36 docs: task 47 - add third step
+ee02a92 docs: task 47 - add second step
+6709f4b docs: task 47 - create squash demo
+``
+
+Выполнено git rebase -i HEAD~4; первый коммит оставлен, следующие три объединены через squash.
+
+### После rebase (git log --oneline -4)
+
+``text
+1879c65 docs: task 47 - create squash demo
+54582eb merge: task 46 - merge stash demo
+70936c9 docs: task 46 - record stash workflow
+fea6efc docs: task 46 - prepare stash demo
+``
