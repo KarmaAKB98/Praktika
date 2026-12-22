@@ -139,3 +139,36 @@ CommitDate: Tue Dec 22 13:03:33 2026 +0300
 
     merge: task 47 - merge squashed demo
 ``
+## Задание 49 — восстановление через reflog
+
+Для проверки создан коммит $lost, затем в изолированной ветке выполнено git reset --hard HEAD~1. Коммит восстановлен командой git reset --hard 7051274c37b253581175b23be899999edd5fc116.
+
+### git reflog после reset
+
+``text
+efe0135 HEAD@{0}: reset: moving to HEAD~1
+7051274 HEAD@{1}: commit: docs: task 49 - create recoverable commit
+efe0135 HEAD@{2}: checkout: moving from main to feature/reflog-demo
+efe0135 HEAD@{3}: commit: docs: task 48 - record release tag
+430a400 HEAD@{4}: merge feature/squash-demo: Merge made by the 'ort' strategy.
+``
+
+### git reflog после восстановления
+
+``text
+7051274 HEAD@{0}: reset: moving to 7051274c37b253581175b23be899999edd5fc116
+efe0135 HEAD@{1}: reset: moving to HEAD~1
+7051274 HEAD@{2}: commit: docs: task 49 - create recoverable commit
+efe0135 HEAD@{3}: checkout: moving from main to feature/reflog-demo
+efe0135 HEAD@{4}: commit: docs: task 48 - record release tag
+``
+
+### git log --oneline
+
+``text
+7051274 docs: task 49 - create recoverable commit
+efe0135 docs: task 48 - record release tag
+430a400 merge: task 47 - merge squashed demo
+fd419ba docs: task 47 - create squash demo
+54582eb merge: task 46 - merge stash demo
+``
