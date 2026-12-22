@@ -4,3 +4,4 @@ obj/
 .idea/
 *.user
 *.suo
+.userosscache/`r`n*.sln.docstates
