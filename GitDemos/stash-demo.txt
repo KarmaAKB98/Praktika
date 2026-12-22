@@ -1,0 +1,2 @@
+base line for stash exercise
+temporarily hidden work
