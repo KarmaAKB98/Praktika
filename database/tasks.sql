@@ -63,3 +63,7 @@ SELECT e.EmployeeName, m.EmployeeName AS ManagerName
 FROM dbo.Employees AS e LEFT JOIN dbo.Employees AS m ON m.EmployeeId = e.ManagerId
 ORDER BY e.EmployeeId;
 GO
+-- Task 12: зарплата выше средней и максимальная зарплата.
+SELECT EmployeeName, Salary FROM dbo.Employees WHERE Salary > (SELECT AVG(Salary) FROM dbo.Employees);
+SELECT EmployeeName, Salary FROM dbo.Employees WHERE Salary = (SELECT MAX(Salary) FROM dbo.Employees);
+GO
