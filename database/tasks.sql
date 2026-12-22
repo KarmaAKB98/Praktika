@@ -191,3 +191,9 @@ SELECT EmployeeName,Salary,
        CASE WHEN HireDate<'20200101' THEN N'Senior' WHEN HireDate<'20230101' THEN N'Mid' ELSE N'Junior' END AS Tenure
 FROM dbo.Employees ORDER BY EmployeeId;
 GO
+-- Task 27: date functions.
+SELECT EmployeeName,HireDate,DATEDIFF(YEAR,HireDate,GETDATE()) AS YearsOfService,
+       DATEDIFF(MONTH,HireDate,GETDATE()) AS MonthsOfService,DATEADD(YEAR,1,HireDate) AS FirstAnniversary,
+       FORMAT(HireDate,'dd.MM.yyyy') AS FormattedHireDate
+FROM dbo.Employees ORDER BY EmployeeId;
+GO
