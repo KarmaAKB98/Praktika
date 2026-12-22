@@ -97,3 +97,17 @@ SELECT EmployeeId, EmployeeName, HireDate FROM dbo.Employees WHERE EmployeeId = 
 UPDATE dbo.Employees SET HireDate = '20221201' WHERE EmployeeId = 4;
 SELECT EmployeeId, EmployeeName, HireDate FROM dbo.Employees WHERE EmployeeId = 4;
 GO
+-- Task 17: DELETE — запускать отдельно на свежей базе.
+SELECT COUNT(*) AS ZeroHourAssignments FROM dbo.EmployeeProjects WHERE Hours = 0;
+DELETE FROM dbo.EmployeeProjects WHERE Hours = 0;
+SELECT COUNT(*) AS RemainingZeroHourAssignments FROM dbo.EmployeeProjects WHERE Hours = 0;
+SELECT COUNT(*) AS Employee9Before FROM dbo.Employees WHERE EmployeeId = 9;
+DELETE FROM dbo.EmployeeProjects WHERE EmployeeId = 9;
+DELETE FROM dbo.Employees WHERE EmployeeId = 9;
+SELECT COUNT(*) AS Employee9After FROM dbo.Employees WHERE EmployeeId = 9;
+CREATE TABLE #DeleteDemo (Id INT NOT NULL);
+INSERT #DeleteDemo VALUES (1),(2),(3);
+DELETE FROM #DeleteDemo WHERE Id = 2; SELECT COUNT(*) AS AfterDeleteWithWhere FROM #DeleteDemo;
+DELETE FROM #DeleteDemo; SELECT COUNT(*) AS AfterDeleteWithoutWhere FROM #DeleteDemo;
+DROP TABLE #DeleteDemo;
+GO
