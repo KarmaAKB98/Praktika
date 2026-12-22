@@ -72,3 +72,9 @@ SELECT e.EmployeeName, e.Salary, e.DepartmentId,
        ROUND(e.Salary - (SELECT AVG(e2.Salary) FROM dbo.Employees AS e2 WHERE e2.DepartmentId = e.DepartmentId), 2) AS DifferenceFromDepartmentAverage
 FROM dbo.Employees AS e ORDER BY e.DepartmentId, e.EmployeeId;
 GO
+-- Task 14: EXISTS и NOT EXISTS, без JOIN.
+SELECT e.EmployeeId, e.EmployeeName FROM dbo.Employees AS e
+WHERE EXISTS (SELECT 1 FROM dbo.EmployeeProjects AS ep WHERE ep.EmployeeId = e.EmployeeId);
+SELECT e.EmployeeId, e.EmployeeName FROM dbo.Employees AS e
+WHERE NOT EXISTS (SELECT 1 FROM dbo.EmployeeProjects AS ep WHERE ep.EmployeeId = e.EmployeeId);
+GO
