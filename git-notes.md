@@ -172,3 +172,29 @@ efe0135 docs: task 48 - record release tag
 fd419ba docs: task 47 - create squash demo
 54582eb merge: task 46 - merge stash demo
 ``
+## Задание 50 — поиск ошибки через bisect
+
+В отдельной ветке создана история из десяти коммитов. В шаге 5 проверка чётности намеренно изменена на неверную; после поиска она исправлена отдельным коммитом.
+
+### Результат git bisect
+
+``text
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[d125df7a311e0c3f21ad894305c8964ffe09b3d6] chore: task 50 - bisect history step 3
+``
+
+### Журнал bisect
+
+``text
+git bisect start
+# status: waiting for both 'good' and 'bad' commits
+# bad: [5c39bf9f66d2868816d841847f343e6441826d95] chore: task 50 - bisect history step 10
+git bisect bad 5c39bf9f66d2868816d841847f343e6441826d95
+# status: waiting for 'good' commit(s), 'bad' commit known
+# good: [962a92edf65e6b4c360ce2b510765d60f76e3396] feat: task 50 - add correct bisect sample
+git bisect good 962a92edf65e6b4c360ce2b510765d60f76e3396
+# bad: [0a979d76daa0a81047096e84b8dc492808bccd5a] chore: task 50 - bisect history step 5
+git bisect bad 0a979d76daa0a81047096e84b8dc492808bccd5a
+``
+
+После поиска выполнено git bisect reset, чтобы вернуть рабочую ветку к её вершине.
