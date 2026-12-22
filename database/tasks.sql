@@ -58,3 +58,8 @@ INNER JOIN dbo.EmployeeProjects AS ep ON ep.EmployeeId = e.EmployeeId
 INNER JOIN dbo.Projects AS p ON p.ProjectId = ep.ProjectId
 ORDER BY d.DepartmentName, e.EmployeeName, p.ProjectName;
 GO
+-- Task 11: self-join руководителей.
+SELECT e.EmployeeName, m.EmployeeName AS ManagerName
+FROM dbo.Employees AS e LEFT JOIN dbo.Employees AS m ON m.EmployeeId = e.ManagerId
+ORDER BY e.EmployeeId;
+GO
