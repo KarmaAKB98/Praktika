@@ -123,3 +123,14 @@ UPDATE dbo.Employees SET Salary = Salary + 1000 WHERE EmployeeId = 1;
 COMMIT TRANSACTION;
 SELECT Salary AS SalaryAfterCommit, @OriginalSalary AS OriginalSalary FROM dbo.Employees WHERE EmployeeId = 1;
 GO
+-- Task 19: view.
+CREATE OR ALTER VIEW dbo.vw_EmployeeDetails AS
+SELECT e.EmployeeName, d.DepartmentName, p.ProjectName, ep.Hours
+FROM dbo.Employees AS e
+INNER JOIN dbo.Departments AS d ON d.DepartmentId = e.DepartmentId
+LEFT JOIN dbo.EmployeeProjects AS ep ON ep.EmployeeId = e.EmployeeId
+LEFT JOIN dbo.Projects AS p ON p.ProjectId = ep.ProjectId;
+GO
+SELECT * FROM dbo.vw_EmployeeDetails ORDER BY DepartmentName, EmployeeName, ProjectName;
+DROP VIEW dbo.vw_EmployeeDetails;
+GO
