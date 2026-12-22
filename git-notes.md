@@ -1,8 +1,8 @@
-# Git notes
+# Заметки по Git
 
-## Task 35 — GitHub workflow
+## Задание 35 — Pull Request
 
-### Commands
+### Команды
 
 - `git switch -c feature/task-35`
 - `git add .gitignore .editorconfig`
@@ -11,29 +11,27 @@
 - `gh pr create --base main --head feature/task-35`
 - `gh pr merge feature/task-35 --merge`
 
-### Pull request
+### Pull Request
 
-PR link will be recorded after creation.
+[PR #1 — изменения задания 35](https://github.com/KarmaAKB98/Praktika/pull/1). Слит в `main`.
 
-### What I learned
+### Что я понял
 
-The formatting and ignore configuration were added in their own commit. The task branch uses small Conventional Commits and is merged through a pull request.
+`.gitignore` и `.editorconfig` добавлены отдельным коммитом. Для задания создана ветка `feature/task-35`, изменения отправлены на GitHub и прошли через Pull Request в `main`.
 
-## Task 35 — rebase demo
+## Задание 35 — интерактивный rebase
 
-- First small change: start the rebase exercise.
-- Second small change: record the interactive rebase command.
-- Third small change: record the squash result.
+Для проверки rebase сделал три небольших коммита в `git-notes.md`:
 
-### Pull request
+- начал заметки по rebase;
+- записал команду интерактивного rebase;
+- отметил результат объединения коммитов.
 
-https://github.com/KarmaAKB98/Praktika/pull/1 — merged into main.
+### Результат
 
-### Rebase result
+Три коммита объединены командой `git rebase -i HEAD~3` с помощью `squash`. Ниже — вывод `git log --oneline` после rebase:
 
-Three commits were combined with git rebase -i HEAD~3 using squash. The output of git log --oneline after the rebase:
-
-``text
+```text
 b1d6201 docs: task 35 - start rebase notes
 3e3e196 Merge pull request #1 from KarmaAKB98/feature/task-35
 1a40a37 chore: task 35 - refine gitignore patterns
@@ -70,4 +68,8 @@ bda84f9 docs: task 15 - record git history and notes
 d2b4350 merge: task 15 - merge git basics feature
 ed78830 docs: task 15 - add git basics exercise
 9472bfe chore: task 00 - initialize practicum project
-``
+```
+
+### Что я понял
+
+Интерактивный rebase позволяет объединить несколько локальных коммитов в один. После rebase итог проверил через `git log --oneline`.
