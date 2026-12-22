@@ -9,3 +9,4 @@ public static class BisectSample
 
 // Bisect history step 5
 // Bisect history step 6
+// Bisect history step 7
