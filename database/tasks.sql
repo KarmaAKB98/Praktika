@@ -86,3 +86,14 @@ SELECT EmployeeId, EmployeeName FROM dbo.Employees WHERE Salary > 60000
 UNION ALL
 SELECT EmployeeId, EmployeeName FROM dbo.Employees WHERE HireDate < '20220101';
 GO
+-- Task 16: UPDATE — preview, update, verify. Запускать после init.sql.
+SELECT EmployeeId, EmployeeName, Salary FROM dbo.Employees WHERE DepartmentId = 1;
+UPDATE dbo.Employees SET Salary = Salary * 1.10 WHERE DepartmentId = 1;
+SELECT EmployeeId, EmployeeName, Salary FROM dbo.Employees WHERE DepartmentId = 1;
+SELECT EmployeeId, EmployeeName, Salary FROM dbo.Employees WHERE HireDate < '20220101';
+UPDATE dbo.Employees SET Salary = Salary + 5000 WHERE HireDate < '20220101';
+SELECT EmployeeId, EmployeeName, Salary FROM dbo.Employees WHERE HireDate < '20220101';
+SELECT EmployeeId, EmployeeName, HireDate FROM dbo.Employees WHERE EmployeeId = 4;
+UPDATE dbo.Employees SET HireDate = '20221201' WHERE EmployeeId = 4;
+SELECT EmployeeId, EmployeeName, HireDate FROM dbo.Employees WHERE EmployeeId = 4;
+GO
