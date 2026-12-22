@@ -50,3 +50,11 @@ SELECT e.EmployeeId, e.EmployeeName
 FROM dbo.Employees AS e LEFT JOIN dbo.EmployeeProjects AS ep ON ep.EmployeeId = e.EmployeeId
 WHERE ep.EmployeeId IS NULL;
 GO
+-- Task 10: сотрудники, отделы и проекты.
+SELECT e.EmployeeName, d.DepartmentName, p.ProjectName, ep.Hours
+FROM dbo.Employees AS e
+INNER JOIN dbo.Departments AS d ON d.DepartmentId = e.DepartmentId
+INNER JOIN dbo.EmployeeProjects AS ep ON ep.EmployeeId = e.EmployeeId
+INNER JOIN dbo.Projects AS p ON p.ProjectId = ep.ProjectId
+ORDER BY d.DepartmentName, e.EmployeeName, p.ProjectName;
+GO
