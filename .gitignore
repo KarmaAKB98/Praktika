@@ -7,3 +7,8 @@ obj/
 .userosscache/
 *.sln.docstates
 tasks.json
+*.mdf
+*.ldf
+*.bak
+.env
+appsettings.Development.json
