@@ -45,3 +45,8 @@ SELECT e.EmployeeName, d.DepartmentName, e.Salary
 FROM dbo.Employees AS e INNER JOIN dbo.Departments AS d ON d.DepartmentId = e.DepartmentId
 ORDER BY d.DepartmentName, e.Salary DESC;
 GO
+-- Task 09: сотрудники без проектов.
+SELECT e.EmployeeId, e.EmployeeName
+FROM dbo.Employees AS e LEFT JOIN dbo.EmployeeProjects AS ep ON ep.EmployeeId = e.EmployeeId
+WHERE ep.EmployeeId IS NULL;
+GO
