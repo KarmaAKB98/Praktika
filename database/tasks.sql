@@ -152,3 +152,13 @@ GO
 EXEC dbo.sp_GetEmployeesByDepartment @DeptId=1;
 DECLARE @AverageSalary DECIMAL(10,2); EXEC dbo.sp_GetAverageSalaryByDepartment @DeptId=1, @AverageSalary=@AverageSalary OUTPUT; SELECT @AverageSalary AS AverageSalary;
 GO
+-- Task 22: scalar and inline table-valued functions.
+CREATE OR ALTER FUNCTION dbo.fn_GetAnnualSalary(@MonthlySalary DECIMAL(10,2)) RETURNS DECIMAL(12,2) AS
+BEGIN RETURN @MonthlySalary * 12; END;
+GO
+CREATE OR ALTER FUNCTION dbo.fn_GetEmployeesBySalaryRange(@Min DECIMAL(10,2), @Max DECIMAL(10,2)) RETURNS TABLE AS
+RETURN (SELECT EmployeeId, EmployeeName, Salary FROM dbo.Employees WHERE Salary BETWEEN @Min AND @Max);
+GO
+SELECT dbo.fn_GetAnnualSalary(50000) AS AnnualSalary;
+SELECT * FROM dbo.fn_GetEmployeesBySalaryRange(50000,65000) ORDER BY Salary;
+GO
