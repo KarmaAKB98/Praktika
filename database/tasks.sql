@@ -171,3 +171,10 @@ FROM dbo.Employees;
 WITH SalarySample AS (SELECT * FROM (VALUES (N'A',50000),(N'B',50000),(N'C',40000)) AS v(EmployeeName,Salary))
 SELECT EmployeeName, Salary, RANK() OVER(ORDER BY Salary DESC) AS RankValue, DENSE_RANK() OVER(ORDER BY Salary DESC) AS DenseRankValue FROM SalarySample;
 GO
+-- Task 24: window aggregates.
+SELECT EmployeeName, DepartmentId, Salary,
+       SUM(Salary) OVER(PARTITION BY DepartmentId) AS DepartmentSalaryTotal,
+       AVG(Salary) OVER(PARTITION BY DepartmentId) AS DepartmentSalaryAverage,
+       Salary-AVG(Salary) OVER(PARTITION BY DepartmentId) AS DifferenceFromAverage
+FROM dbo.Employees ORDER BY DepartmentId, EmployeeId;
+GO
