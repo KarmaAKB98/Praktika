@@ -113,3 +113,29 @@ ee02a92 docs: task 47 - add second step
 70936c9 docs: task 46 - record stash workflow
 fea6efc docs: task 46 - prepare stash demo
 ``
+## Задание 48 — тег v1.0.0
+
+### git tag
+
+``text
+v1.0.0
+``
+
+### git show v1.0.0 (аннотация и целевой коммит)
+
+``text
+tag v1.0.0
+Tagger:     KarmaAKB98 <KarmaAKB98@users.noreply.github.com>
+TaggerDate: Tue Dec 22 13:03:48 2026 +0300
+
+Release v1.0.0
+
+commit 430a400c1383cf4bae5b53def8f5e8fa5f19152e
+Merge: 54582eb fd419ba
+Author:     KarmaAKB98 <KarmaAKB98@users.noreply.github.com>
+AuthorDate: Tue Dec 22 13:03:33 2026 +0300
+Commit:     KarmaAKB98 <KarmaAKB98@users.noreply.github.com>
+CommitDate: Tue Dec 22 13:03:33 2026 +0300
+
+    merge: task 47 - merge squashed demo
+``
