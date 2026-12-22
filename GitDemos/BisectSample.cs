@@ -1,0 +1,5 @@
+namespace CSharpPracticum.GitDemos;
+public static class BisectSample
+{
+    public static bool IsEven(int value) => value % 2 == 0;
+}
