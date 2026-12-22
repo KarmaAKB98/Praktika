@@ -32,3 +32,11 @@ GO
 SELECT DepartmentId, COUNT(*) AS EmployeeCount, AVG(Salary) AS AverageSalary, SUM(Salary) AS SalaryTotal
 FROM dbo.Employees GROUP BY DepartmentId ORDER BY AVG(Salary) DESC;
 GO
+-- Task 07: фильтрация агрегированных групп.
+SELECT DepartmentId, COUNT(*) AS EmployeeCount, AVG(Salary) AS AverageSalary, SUM(Salary) AS SalaryTotal
+FROM dbo.Employees GROUP BY DepartmentId HAVING COUNT(*) > 2;
+SELECT DepartmentId, COUNT(*) AS EmployeeCount, AVG(Salary) AS AverageSalary, SUM(Salary) AS SalaryTotal
+FROM dbo.Employees GROUP BY DepartmentId HAVING AVG(Salary) > 55000;
+SELECT DepartmentId, COUNT(*) AS EmployeeCount, AVG(Salary) AS AverageSalary, SUM(Salary) AS SalaryTotal
+FROM dbo.Employees GROUP BY DepartmentId HAVING SUM(Salary) > 150000;
+GO
