@@ -111,3 +111,15 @@ DELETE FROM #DeleteDemo WHERE Id = 2; SELECT COUNT(*) AS AfterDeleteWithWhere FR
 DELETE FROM #DeleteDemo; SELECT COUNT(*) AS AfterDeleteWithoutWhere FROM #DeleteDemo;
 DROP TABLE #DeleteDemo;
 GO
+-- Task 18: ROLLBACK и COMMIT — запускать отдельно на свежей базе.
+DECLARE @OriginalSalary DECIMAL(10,2) = (SELECT Salary FROM dbo.Employees WHERE EmployeeId = 1);
+BEGIN TRANSACTION;
+UPDATE dbo.Employees SET Salary = Salary + 1000 WHERE EmployeeId = 1;
+SELECT Salary AS SalaryInsideTransaction FROM dbo.Employees WHERE EmployeeId = 1;
+ROLLBACK TRANSACTION;
+SELECT Salary AS SalaryAfterRollback FROM dbo.Employees WHERE EmployeeId = 1;
+BEGIN TRANSACTION;
+UPDATE dbo.Employees SET Salary = Salary + 1000 WHERE EmployeeId = 1;
+COMMIT TRANSACTION;
+SELECT Salary AS SalaryAfterCommit, @OriginalSalary AS OriginalSalary FROM dbo.Employees WHERE EmployeeId = 1;
+GO
