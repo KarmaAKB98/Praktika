@@ -29,7 +29,8 @@
 
 ### Результат
 
-Три коммита объединены командой `git rebase -i HEAD~3` с помощью `squash`. Ниже — вывод `git log --oneline` после rebase:
+Три коммита объединены командой `git rebase -i HEAD~3` с помощью `squash`
+`git log --oneline`:
 
 ```text
 b1d6201 docs: task 35 - start rebase notes
