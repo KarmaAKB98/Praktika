@@ -28,3 +28,7 @@ SELECT COUNT(*) AS EmployeeCount, SUM(Salary) AS SalaryTotal, ROUND(AVG(Salary),
        SUM(CASE WHEN Salary > 50000 THEN 1 ELSE 0 END) AS Above50000
 FROM dbo.Employees;
 GO
+-- Task 06: статистика по отделам.
+SELECT DepartmentId, COUNT(*) AS EmployeeCount, AVG(Salary) AS AverageSalary, SUM(Salary) AS SalaryTotal
+FROM dbo.Employees GROUP BY DepartmentId ORDER BY AVG(Salary) DESC;
+GO
