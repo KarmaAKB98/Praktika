@@ -178,3 +178,9 @@ SELECT EmployeeName, DepartmentId, Salary,
        Salary-AVG(Salary) OVER(PARTITION BY DepartmentId) AS DifferenceFromAverage
 FROM dbo.Employees ORDER BY DepartmentId, EmployeeId;
 GO
+-- Task 25: CTE for above-average employees and top departments.
+WITH AvgSalary AS (SELECT AVG(Salary) AS AverageSalary FROM dbo.Employees)
+SELECT e.EmployeeName,e.Salary FROM dbo.Employees AS e CROSS JOIN AvgSalary AS a WHERE e.Salary>a.AverageSalary;
+WITH DepartmentAverages AS (SELECT d.DepartmentId,d.DepartmentName,AVG(e.Salary) AS AverageSalary FROM dbo.Departments AS d LEFT JOIN dbo.Employees AS e ON e.DepartmentId=d.DepartmentId GROUP BY d.DepartmentId,d.DepartmentName)
+SELECT TOP (3) DepartmentName,AverageSalary FROM DepartmentAverages ORDER BY AverageSalary DESC;
+GO
