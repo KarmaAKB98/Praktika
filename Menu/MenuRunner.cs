@@ -1,6 +1,7 @@
 using CSharpPracticum.Common;
 using CSharpPracticum.Tasks.Level1;
 using CSharpPracticum.Tasks.Level2;
+using CSharpPracticum.Tasks.Level3;
 
 namespace CSharpPracticum.Menu;
 
@@ -21,6 +22,13 @@ public sealed class MenuRunner
      (29, new Task29_Notifications()), (30, new Task30_BankAccount()), (31, new Task31_DisposableFileWriter()),
      (32, new Task32_Temperature()), (33, new Task33_EmployeesLinq()), (34, new Task34_WordGroups()), (35, new Task35_GitWorkflow())];
 
+    private readonly IReadOnlyList<(int Number, ITask Task)> _level3 =
+    [(36, new Task36_Duplicates()), (37, new Task37_FibonacciMemo()), (38, new Task38_ListLinkedList()),
+     (39, new Task39_EvenGenerator()), (40, new Task40_AsyncDownload()), (41, new Task41_WhenAll()),
+     (42, new Task42_Cancellation()), (43, new Task43_ExceptionOrder()), (44, new Task44_TodoJson()),
+     (45, new Task45_LibraryDemo()), (46, new Task46_GitStash()), (47, new Task47_GitSquash()),
+     (48, new Task48_GitTag()), (49, new Task49_GitReflog()), (50, new Task50_GitBisect())];
+
     public void Run()
     {
         while (true)
@@ -32,7 +40,7 @@ public sealed class MenuRunner
             if (choice is "4" or "0" or "q" or "Q") return;
             if (choice == "1") RunTaskMenu("Уровень 1: Базовый", _level1);
             else if (choice == "2") RunTaskMenu("Уровень 2: Средний", _level2);
-            else if (choice == "3") { Console.WriteLine("Задания этого уровня пока не добавлены."); Pause(); }
+            else if (choice == "3") RunTaskMenu("Уровень 3: Продвинутый", _level3);
             else { Console.WriteLine("Неизвестный пункт меню."); Pause(); }
         }
     }
