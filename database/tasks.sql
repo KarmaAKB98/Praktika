@@ -142,3 +142,13 @@ CREATE INDEX IX_Employees_Salary ON dbo.Employees(Salary);
 SELECT EmployeeId, EmployeeName, Salary, DepartmentId FROM dbo.Employees WHERE DepartmentId = 1 AND Salary > 50000;
 SET STATISTICS IO OFF;
 GO
+-- Task 21: stored procedures.
+CREATE OR ALTER PROCEDURE dbo.sp_GetEmployeesByDepartment @DeptId INT AS
+BEGIN SET NOCOUNT ON; SELECT EmployeeId, EmployeeName, Salary FROM dbo.Employees WHERE DepartmentId=@DeptId ORDER BY EmployeeName; END;
+GO
+CREATE OR ALTER PROCEDURE dbo.sp_GetAverageSalaryByDepartment @DeptId INT, @AverageSalary DECIMAL(10,2) OUTPUT AS
+BEGIN SET NOCOUNT ON; SELECT @AverageSalary=AVG(Salary) FROM dbo.Employees WHERE DepartmentId=@DeptId; END;
+GO
+EXEC dbo.sp_GetEmployeesByDepartment @DeptId=1;
+DECLARE @AverageSalary DECIMAL(10,2); EXEC dbo.sp_GetAverageSalaryByDepartment @DeptId=1, @AverageSalary=@AverageSalary OUTPUT; SELECT @AverageSalary AS AverageSalary;
+GO
