@@ -10,3 +10,10 @@ UNION ALL SELECT N'Employees', COUNT_BIG(*) FROM dbo.Employees
 UNION ALL SELECT N'Projects', COUNT_BIG(*) FROM dbo.Projects
 UNION ALL SELECT N'EmployeeProjects', COUNT_BIG(*) FROM dbo.EmployeeProjects;
 GO
+-- Task 03: базовые фильтры.
+SELECT EmployeeName, Salary FROM dbo.Employees WHERE Salary > 50000 ORDER BY Salary DESC;
+SELECT EmployeeName, HireDate FROM dbo.Employees WHERE HireDate >= '20230101' AND HireDate < '20240101';
+SELECT EmployeeName FROM dbo.Employees WHERE EmployeeName LIKE N'А%';
+SELECT EmployeeName FROM dbo.Employees WHERE DepartmentId = 2;
+SELECT EmployeeName, Salary FROM dbo.Employees WHERE Salary BETWEEN 40000 AND 60000;
+GO
