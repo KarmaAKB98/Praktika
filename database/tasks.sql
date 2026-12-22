@@ -67,3 +67,8 @@ GO
 SELECT EmployeeName, Salary FROM dbo.Employees WHERE Salary > (SELECT AVG(Salary) FROM dbo.Employees);
 SELECT EmployeeName, Salary FROM dbo.Employees WHERE Salary = (SELECT MAX(Salary) FROM dbo.Employees);
 GO
+-- Task 13: отклонение от средней зарплаты своего отдела.
+SELECT e.EmployeeName, e.Salary, e.DepartmentId,
+       ROUND(e.Salary - (SELECT AVG(e2.Salary) FROM dbo.Employees AS e2 WHERE e2.DepartmentId = e.DepartmentId), 2) AS DifferenceFromDepartmentAverage
+FROM dbo.Employees AS e ORDER BY e.DepartmentId, e.EmployeeId;
+GO
