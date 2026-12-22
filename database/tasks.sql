@@ -40,3 +40,8 @@ FROM dbo.Employees GROUP BY DepartmentId HAVING AVG(Salary) > 55000;
 SELECT DepartmentId, COUNT(*) AS EmployeeCount, AVG(Salary) AS AverageSalary, SUM(Salary) AS SalaryTotal
 FROM dbo.Employees GROUP BY DepartmentId HAVING SUM(Salary) > 150000;
 GO
+-- Task 08: сотрудники и отделы.
+SELECT e.EmployeeName, d.DepartmentName, e.Salary
+FROM dbo.Employees AS e INNER JOIN dbo.Departments AS d ON d.DepartmentId = e.DepartmentId
+ORDER BY d.DepartmentName, e.Salary DESC;
+GO
