@@ -78,3 +78,11 @@ WHERE EXISTS (SELECT 1 FROM dbo.EmployeeProjects AS ep WHERE ep.EmployeeId = e.E
 SELECT e.EmployeeId, e.EmployeeName FROM dbo.Employees AS e
 WHERE NOT EXISTS (SELECT 1 FROM dbo.EmployeeProjects AS ep WHERE ep.EmployeeId = e.EmployeeId);
 GO
+-- Task 15: UNION / UNION ALL.
+SELECT EmployeeId, EmployeeName FROM dbo.Employees WHERE Salary > 60000
+UNION
+SELECT EmployeeId, EmployeeName FROM dbo.Employees WHERE HireDate < '20220101';
+SELECT EmployeeId, EmployeeName FROM dbo.Employees WHERE Salary > 60000
+UNION ALL
+SELECT EmployeeId, EmployeeName FROM dbo.Employees WHERE HireDate < '20220101';
+GO
