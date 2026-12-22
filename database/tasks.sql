@@ -184,3 +184,10 @@ SELECT e.EmployeeName,e.Salary FROM dbo.Employees AS e CROSS JOIN AvgSalary AS a
 WITH DepartmentAverages AS (SELECT d.DepartmentId,d.DepartmentName,AVG(e.Salary) AS AverageSalary FROM dbo.Departments AS d LEFT JOIN dbo.Employees AS e ON e.DepartmentId=d.DepartmentId GROUP BY d.DepartmentId,d.DepartmentName)
 SELECT TOP (3) DepartmentName,AverageSalary FROM DepartmentAverages ORDER BY AverageSalary DESC;
 GO
+-- Task 26: CASE categories.
+SELECT EmployeeName,Salary,
+       CASE WHEN Salary>60000 THEN N'High' WHEN Salary>=40000 THEN N'Medium' ELSE N'Low' END AS SalaryLevel,
+       HireDate,
+       CASE WHEN HireDate<'20200101' THEN N'Senior' WHEN HireDate<'20230101' THEN N'Mid' ELSE N'Junior' END AS Tenure
+FROM dbo.Employees ORDER BY EmployeeId;
+GO
