@@ -22,3 +22,9 @@ SELECT TOP (3) EmployeeName, Salary FROM dbo.Employees ORDER BY Salary DESC, Emp
 SELECT TOP (5) EmployeeName, HireDate FROM dbo.Employees ORDER BY HireDate, EmployeeId;
 SELECT EmployeeName, DepartmentId, Salary FROM dbo.Employees ORDER BY DepartmentId, Salary DESC;
 GO
+-- Task 05: агрегаты.
+SELECT COUNT(*) AS EmployeeCount, SUM(Salary) AS SalaryTotal, ROUND(AVG(Salary),2) AS SalaryAverage,
+       MIN(Salary) AS SalaryMin, MAX(Salary) AS SalaryMax,
+       SUM(CASE WHEN Salary > 50000 THEN 1 ELSE 0 END) AS Above50000
+FROM dbo.Employees;
+GO
