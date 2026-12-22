@@ -3,3 +3,4 @@ public static class BisectSample
 {
     public static bool IsEven(int value) => value % 2 == 0;
 }
+// Bisect history step 2
